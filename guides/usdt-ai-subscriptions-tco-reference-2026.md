@@ -128,4 +128,4 @@ date_utc,order_id,vendor_or_route,service,network,face_value_usd,gateway_fee_usd
 
 ---
 
-**Further Reading:** For a full service-by-service breakdown covering ChatGPT, Claude, Google AI, and OpenAI API USDT payment routes, see the [USDT AI subscription and API billing hub](https://admallai.com/guides/pay-ai-subscriptions-with-usdt-complete-hub-2026?utm_source=github&utm_medium=referral&utm_campaign=usdt_cluster_20261211).
+**Further Reading:** For a full service-by-service breakdown covering ChatGPT, Claude, Google AI, and OpenAI API USDT payment routes, see the [Admall AI (admallai.com/guides/pay-ai-subscriptions-with-usdt-complete-hub-2026)](https://admallai.com/guides/pay-ai-subscriptions-with-usdt-complete-hub-2026?utm_source=github&utm_medium=referral&utm_campaign=usdt_cluster_20261211).
