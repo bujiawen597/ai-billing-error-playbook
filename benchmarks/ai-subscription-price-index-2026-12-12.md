@@ -4,7 +4,7 @@ Updated immediately after OpenAI's December 2026 launch of **GPT-6.3 Astra** (`g
 
 - **Snapshot Date:** `2026-12-12`
 - **FX Reference (CBR Official):** `1 USD = 82.7937 RUB` (`https://www.cbr.ru/currency_base/daily/`)
-- **Full Interactive Table & Changelog:** [AI Subscription Real Price Index (USD)](https://admallai.com/ai-subscription-price-index?utm_source=github&utm_medium=referral&utm_campaign=price_index_20261213)
+- **Full Interactive Table & Changelog:** [Admall AI (admallai.com/ai-subscription-price-index)](https://admallai.com/ai-subscription-price-index?utm_source=github&utm_medium=referral&utm_campaign=price_index_20261213)
 
 ## 1. Consumer & Developer Official Benchmarks (`2026-12-12`)
 
