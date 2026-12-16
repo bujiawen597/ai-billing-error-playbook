@@ -1,31 +1,31 @@
 # AI Subscription & API Billing Error Playbook (2026)
 
-A developer-maintained reference for diagnosing checkout declines, Stripe Radar blocks, Google Payments profile mismatches, and CLI authentication conflicts across **OpenAI (ChatGPT / Platform API)**, **Anthropic (Claude / Claude Code / Console API)**, **Midjourney**, and **Google AI Studio / Gemini**.
+A developer-maintained reference for diagnosing checkout declines, billing profile mismatches, and CLI authentication conflicts across **OpenAI (ChatGPT / Platform API)**, **Anthropic (Claude / Claude Code / Console API)**, **Midjourney**, and **Google AI Studio / Gemini**.
 
-> Maintained by **Admall AI** (`admallai.com`) — independent AI subscription & OpenAI API billing research team. Not affiliated with OpenAI, Anthropic, Midjourney, or Google.
+> Maintained by **Admall AI** (`admallai.com`) — an independent service not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, Google, or Midjourney. Product names are trademarks of their respective owners.
 
 ---
 
-## 1. Stripe & Payment Gateway Decline Code Matrix
+## 1. Common Checkout & API Error Matrix
 
-| Error / Code | Platform(s) | Most Common Root Cause | Recommended Fix |
+| Error / Code | Platform(s) | Common Root Cause | Recommended Check |
 | :--- | :--- | :--- | :--- |
-| `Your card has been declined` (`generic_decline`) | ChatGPT, Claude, Midjourney | Issuing-country mismatch or silent Stripe Radar risk score | Stop retrying immediately (wait 24h); verify AVS postal code and card issuer support for international SaaS merchants |
-| `Your card does not support this type of purchase` | Claude, OpenAI API | Prepaid or consumer virtual card BIN rejected by merchant policy | Check supported payment methods shown on the provider's official checkout page |
-| `We are unable to authenticate your payment method` | OpenAI, Anthropic | 3DS2 challenge timeout or issuer blocking recurring USD mandates | Enable international recurring e-commerce charges in banking app before retrying |
+| `Your card has been declined` (`generic_decline`) | ChatGPT, Claude, Midjourney | Issuing bank decline or merchant payment check | Contact your issuing bank or choose another payment method shown on the provider's checkout page |
+| `Your card does not support this type of purchase` | Claude, OpenAI API | Card type unsupported for recurring SaaS billing | Check supported payment methods shown on the provider's checkout page |
+| `We are unable to authenticate your payment method` | OpenAI, Anthropic | 3DS2 challenge timeout or issuer blocking recurring USD mandates | Enable international recurring e-commerce charges with your issuing bank before retrying |
 | `OR-CCSEH-05` / `OR-HDT-01` | Google Gemini / AI Studio | Billing profile verification mismatch or temporary payment hold | Review Google Payments alerts and verify payment profile details |
-| `Your credit balance is too low to access the Anthropic API` | Claude Code CLI / Console | `ANTHROPIC_API_KEY` env var overriding active Claude Pro/Max/Ultra OAuth login, or $0 Console credits | Unset `ANTHROPIC_API_KEY` for subscription auth, or check official Console billing at `console.anthropic.com` |
+| `Your credit balance is too low to access the Anthropic API` | Claude Code CLI / Console | `ANTHROPIC_API_KEY` env var overriding active Claude Pro/Max/Ultra OAuth login, or $0 Console credits | Unset `ANTHROPIC_API_KEY` for subscription auth, or check Console billing at `console.anthropic.com` |
 | `HTTP 429: You exceeded your current quota` (`insufficient_quota`) | OpenAI API | ChatGPT Plus/Pro web subscription mistaken for Platform API credits | Fund `platform.openai.com/settings/organization/billing` separately |
 
 ---
 
 ## 2. Fixing the #1 Claude Code CLI Billing Bug (`credit balance is too low`)
 
-If you have an active **Claude Pro**, **Claude Max** (5x Pro usage), or **Claude Ultra** ([formerly Max 20x](https://support.claude.com/en/articles/17728952)) subscription but Claude Code throws `credit balance is too low`, check whether an old API key environment variable is overriding OAuth authentication:
+If you have an active **Claude Pro**, **Claude Max** (5x Pro usage), or **Claude Ultra** ([formerly Max 20x](https://support.claude.com/en/articles/17728952)) subscription but Claude Code throws `credit balance is too low`, check whether an old API key environment variable is set without printing its secret value:
 
 ```bash
-# 1. Check if ANTHROPIC_API_KEY is set in your shell or project .env
-env | grep -i ANTHROPIC
+# 1. Check whether ANTHROPIC_API_KEY is set (never print secret values)
+[ -n "$ANTHROPIC_API_KEY" ] && echo SET || echo not_set
 
 # 2. Unset it for the current session (and remove from ~/.zshrc, ~/.bashrc, or .env)
 unset ANTHROPIC_API_KEY
@@ -49,17 +49,17 @@ Per [OpenAI Rate Limits documentation](https://developers.openai.com/api/docs/gu
 
 ---
 
-## 4. Velocity & Account Hygiene Checklist
+## 4. Account Hygiene Checklist
 
-1. **Never rapid-fire 4+ cards in one hour** — Stripe Radar escalates velocity flags and can freeze the billing profile for 24–72 hours.
+1. **Avoid repeated back-to-back failed checkout retries** — contact your issuing bank first or select another supported payment option on the provider's checkout page.
 2. **Separate web subscriptions from API credits** — Consumer subscriptions and developer API consoles maintain separate billing ledgers.
-3. **Avoid shared/pooled credentials** — Multi-user session sharing violates provider Terms of Use and triggers automated restrictions.
+3. **Review vendor Terms of Use** — Multi-user account sharing violates provider Terms of Use and can trigger automated restrictions.
 
 ---
 
 ## Reference
 
-Maintained by [Admall AI (admallai.com/ai-api-topup)](https://admallai.com/ai-api-topup?utm_source=github&utm_medium=referral&utm_campaign=billing_playbook_20261215) *(Admall AI supports OpenAI API balance top-ups only; it does not top up Anthropic/Claude API).*
+Maintained by [Admall AI (admallai.com)](https://admallai.com/guides/fix-openai-stripe-card-declined-2026?utm_source=github&utm_medium=referral&utm_campaign=billing_playbook_20261215) — independent billing troubleshooting reference. Admall AI does not top up Anthropic/Claude API.
 
 ## License
 
