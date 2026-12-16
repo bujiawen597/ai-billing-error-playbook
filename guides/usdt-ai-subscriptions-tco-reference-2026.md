@@ -14,7 +14,7 @@ Before loading a virtual card, depositing crypto into an API aggregator, or payi
 | **Crypto-funded virtual card** | Consumer web plans paid directly to the vendor | Confirm the vendor accepts the card BIN/type and billing country before loading funds | Plan face value + card issuance/load fee + FX spread + USDT withdrawal fee |
 | **OpenRouter crypto credits** | Multi-model API calls (no consumer web chat UI) | Confirm API-only access fits your stack and note that crypto deposits are non-refundable | 5% crypto deposit fee (or 5.5% by card, $0.80 min), 0% token markup, plus exchange withdrawal fee |
 | **Native OpenAI API prepaid credits** | Production workloads needing native OpenAI Usage Tiers, rate limits, or project keys | Verify the exact target OpenAI Organization ID (`org-...`) and billing permissions | Prepaid credit amount + on-chain withdrawal fee (and any provider markup if using an intermediary) |
-| **Pre-registered single-buyer account (third-party fulfillment)** | Web chat or IDE tools where direct card checkout is unavailable | Review the vendor's consumer terms on third-party registration/account transfer and confirm written first-login coverage before ordering | Confirmed invoice total + on-chain withdrawal fee |
+| **New account option (third-party fulfillment)** | Web chat or IDE tools where direct card checkout is unavailable | Review the vendor's consumer terms on third-party registration/account transfer and confirm written first-login coverage before ordering | Confirmed invoice total + on-chain withdrawal fee |
 
 **Official References (Verified 2026-12-11):**
 - **OpenRouter Fee Schedule:** `openrouter.ai/docs/faq` — confirms the 5% crypto fee, 5.5% card fee ($0.80 minimum), 0% model token markup, and non-refundable crypto credit policy.
@@ -85,13 +85,13 @@ After broadcasting, open the `TxID` on **TronScan** (TRC20) or **Etherscan** (ER
 
 If your team uses any third-party billing intermediary or fulfillment provider, run this vendor-neutral checklist before and after payment:
 
-- [ ] **Platform terms & risk check:** Confirm whether the target service permits third-party payment or account transfer (for example, review `anthropic.com/legal/consumer-terms` for pre-registered accounts) and document the operational risk internally.
+- [ ] **Platform terms & risk check:** Confirm whether the target service permits third-party payment or account transfer (for example, review `anthropic.com/legal/consumer-terms` for new account options) and document the operational risk internally.
 - [ ] **Written warranty & refund boundary:** Before sending USDT, record in writing what is covered (activation / first login vs. post-delivery platform enforcement), the delivery window, and the exact refund/replacement trigger if fulfillment fails.
 - [ ] **Scope confirmation:** Verify which services the provider actually supports (for example, whether an API top-up covers OpenAI prepaid credits only vs. other model providers) so funds are not sent for an unsupported product.
 - [ ] **Post-delivery state verification (within 24 hours):**
   - *OpenAI API:* Confirm exact prepaid credit delta in `platform.openai.com/settings/organization/billing/overview` under the intended `org-...` ID.
   - *Web subscriptions:* Confirm active tier name and renewal date in the account's native billing settings page.
-  - *Pre-registered accounts:* Verify first login, confirm active tier, update password/2FA where permitted, and isolate credentials in your team password manager.
+  - *new account options:* Verify first login, confirm active tier, update password/2FA where permitted, and isolate credentials in your team password manager.
 
 ---
 
